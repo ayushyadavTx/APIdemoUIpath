@@ -1,0 +1,6 @@
+{
+  "Name": "APIdemoUIpath",
+  "ProjectType": "Tests",
+  "Description": "API demo project friday",
+  "MainFile": "Main.xaml"
+}
