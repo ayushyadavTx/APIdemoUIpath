@@ -115,9 +115,13 @@
       <AssemblyReference>System.Memory</AssemblyReference>
       <AssemblyReference>System.Private.Uri</AssemblyReference>
       <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="TR_GetTestRuns" sap:VirtualizedContainerService.HintSize="778,4556" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="TR_GetTestRuns" sap:VirtualizedContainerService.HintSize="778,4738" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="LogDataTable" />
       <Variable x:TypeArguments="x:String" Name="eff_TR_Runs_Url" />
@@ -325,7 +329,7 @@
     <If sap:VirtualizedContainerService.HintSize="479,1057" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Condition>
         <InArgument x:TypeArguments="x:Boolean">
-          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_15" xml:space="preserve">response.StatusCode == System.Net.HttpStatusCode.OK ||
+          <CSharpValue x:TypeArguments="x:Boolean" sap2010:WorkflowViewState.IdRef="CSharpValue`1_36" xml:space="preserve">response.StatusCode == System.Net.HttpStatusCode.OK ||
 response.StatusCode == System.Net.HttpStatusCode.Created</CSharpValue>
         </InArgument>
       </If.Condition>
@@ -448,7 +452,7 @@ response.StatusCode == System.Net.HttpStatusCode.Created</CSharpValue>
         </InOutArgument>
       </ui:AddDataRow.DataTable>
     </ui:AddDataRow>
-    <Assign sap:VirtualizedContainerService.HintSize="479,166" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <Assign sap:VirtualizedContainerService.HintSize="479,175" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="njl:JArray">
           <CSharpReference x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpReference`1_15">Out_TR_testRuns</CSharpReference>
@@ -460,5 +464,27 @@ response.StatusCode == System.Net.HttpStatusCode.Created</CSharpValue>
         </InArgument>
       </Assign.Value>
     </Assign>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="TM_CreateTestSets - Invoke Workflow File (Orchestrator\TM_CreateTestSets.xaml)" sap:VirtualizedContainerService.HintSize="479,173" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Orchestrator\TM_CreateTestSets.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_LogDataTable">
+          <CSharpReference x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpReference`1_16">LogDataTable</CSharpReference>
+        </OutArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_LogDataTable">
+          <CSharpValue x:TypeArguments="sd:DataTable" sap2010:WorkflowViewState.IdRef="CSharpValue`1_37">LogDataTable</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="njl:JArray" x:Key="out_TR_TestSuites">
+          <CSharpValue x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_38">Out_TR_testRuns</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="njl:JArray" x:Key="out_ADO_TestSets">
+          <CSharpValue x:TypeArguments="njl:JArray" sap2010:WorkflowViewState.IdRef="CSharpValue`1_39">new Newtonsoft.Json.Linq.JArray()</CSharpValue>
+        </InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_TM_BaseURL" />
+        <InArgument x:TypeArguments="x:String" x:Key="in_TM_ProjectID" />
+        <InArgument x:TypeArguments="x:String" x:Key="in_TM_BearerToken">eyJhbGciOiJSUzI1NiIsImtpZCI6Ijg4NkZDQTY5MkRDNkZFRDA0QkU0NDY0MUM1MjkzREVFNjlCREY5QTYiLCJ4NXQiOiJpR19LYVMzR190Qkw1RVpCeFNrOTdtbTktYVkiLCJ0eXAiOiJKV1QifQ.eyJpc3MiOiJodHRwczovL2Nsb3VkLnVpcGF0aC5jb20vaWRlbnRpdHlfIiwibmJmIjoxNzc1MTMwNjU0LCJpYXQiOjE3NzUxMzA5NTQsImV4cCI6MTc3NTEzNDU1NCwiYXVkIjoiVGVzdE1hbmFnZXIiLCJzY29wZSI6WyJUTS5Qcm9qZWN0cyIsIlRNLlJlcXVpcmVtZW50cyIsIlRNLlRlc3RDYXNlcyIsIlRNLlRlc3RTZXRzIl0sInN1Yl90eXBlIjoic2VydmljZS5leHRlcm5hbCIsInBydF9pZCI6Ijg4NjliMmNmLTQxOGYtNDM3ZC1hNjA1LWUxOGQyM2Y2OGZiOCIsImNsaWVudF9pZCI6IjQ5MzFmOTk2LTQzMWYtNDlkNS04MmQ2LWE3ZGMyMmUzYWNiNyIsImp0aSI6IkE4MURFQTdFRkUxOTA4QzkzNUE0RDUwOURCRjAyRTNGIn0.nrPTmtuekXe9y4A9Cqdf8CVw9o0u9qY5kTyv4NmJuzbKH4sWDWdchSxfZRyCghMidagnx9WBd4emtK3YQ2P3rwBOUNiBws4-XX-XGw-4CAzH8o8hHeZAxvDkjZ5uYX9uZUE2ndCneOyzD00UCIRUpmyEArq_5V7p6FNHqzaiZBHaN_nAJ5-X8ROmA3JnoCipbhzLiPKzgRvrL-AahblXgyyBlKZEGijyAG8Ns1oOZ266JqcQAKct316mW2zCaEXuhEh3iIOyiK1DgdyEVoQbpba4CccepezLpPAPdxBVYln3nEJpS8n8zWcigViG3cWmez5eRyzAqC6DC4SwPZPWMA</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_TM_Org_Name" />
+        <InArgument x:TypeArguments="x:String" x:Key="in_TM_Tenant_Name" />
+        <InArgument x:TypeArguments="x:String" x:Key="in_TM_ContainerID" />
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
   </Sequence>
 </Activity>
